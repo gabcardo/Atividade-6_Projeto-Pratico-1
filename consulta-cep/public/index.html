@@ -1,1 +1,156 @@
+<!DOCTYPE html>
+<html lang = "PT-br">
+<head>
+    <meta charset = "UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>Consulta CEP</title>
+    <style>
+        *{
+            box-sizing: border-box;
+        }
 
+        body{
+            margin: 0px;
+            padding: 32px 16px;
+            font-family: system-ui, -apple-system, Roboto, Arial, sans-serif;
+            background: #ffffff;
+            color: #111111;
+        }
+        main{
+            max-width: 480px;
+            margin: 0 auto;
+        }
+
+        h1{
+            font-size: 1.25rem;
+            margin: 0 0 8px;
+        }
+
+        .subtitulo{
+            font-size: 0.8rem;
+            color: #555555;
+            margin: 0 0 16px;
+        }
+
+        label{
+            display: block;
+            font-size: 0.8rem;
+            color: gray;
+            margin-bottom: 8px;
+        }
+
+        .campo{
+            display: flex;
+            gap: 8px;
+        }
+
+        input{
+            flex: 1;
+            padding: 10px 14px;
+            font-size: 1rem;
+            border: 1px solid #cccccc;
+            border-radius: 999px;
+            outline: none;
+        }
+
+        input:focus{
+            border-color: #111111;
+        }
+
+        button{
+            padding: 10px 20px;
+            font-size: 0.9rem;
+            color:#ffffff;
+            background: #111111;
+            border:none;
+            border-radius: 999px;
+            cursor: pointer;
+        }
+
+        button:disabled{
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        #status{
+            min-height: 1.5em;
+            margin: 16px 0 12px;
+            font-size: 0.9rem;
+        }
+
+        #status.carregando{
+            color:#555555;
+        }
+        #status.sucesso{
+            color: green;
+        }
+        #status.erro{
+            color: red;
+        }
+        #resultado{
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            padding: 16px;
+            background: #f4f4f4;
+            border-radius: 8px;
+        }
+
+        #resultado[hidden]{
+            display: none;
+        }
+        .item.largo{
+            grid-column: 1/ -1;
+        }
+        .item span{
+            display: block;
+            font-size: 0.75rem;
+            color: #555555;
+            margin-bottom: 3px;
+        }
+        .item strong{
+            font-size: 0.95rem;
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <h1>Consulta de CEP</h1>
+        <p class="subtitulo">Informe um CEP para buscar o endereço</p>
+
+        <label for="cep">Informe o CEP</label>
+        <div class="campo">
+            <input
+            type="text"
+            id="cep"
+            placeholder="00000-000"
+            maxlength="9"
+            inputmode="numeric"
+            autocomplete="off"
+            />
+            <button type="button" id="Consulta">Consultar</button>
+        </div>
+        <p id="status" role="status" aria-live="polite"></p>
+
+        <section id="resultado" hidden>
+            <div class="item largo">
+                <span>Logradouro</span>
+                <strong id="logradouro"></strong>
+            </div>
+            <div class="item largo">
+                <span>Bairro</span>
+                <strong id="bairro"></strong>
+            </div>
+            <div class="item">
+                <span>Cidade</span>
+                <strong id="cidade"></strong>
+            </div>
+            <div class="item">
+                <span>Estado</span>
+                <strong id="estado"></strong>
+            </div>
+        </section>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>
